@@ -1,0 +1,64 @@
+name: Build & Release VaultZip APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate Release Signing Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore release.keystore \
+            -alias vaultzip \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass vaultzip123 -keypass vaultzip123 \
+            -dname "CN=VaultZip, OU=Mobile, O=VaultZip, L=App, S=App, C=US"
+
+      - name: Build Signed Release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release.keystore
+          KEYSTORE_PASS: vaultzip123
+          KEY_ALIAS: vaultzip
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk VaultZip-v1.0.0.apk
+          ls -lh VaultZip-v1.0.0.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaultZip-v1.0.0-apk
+          path: VaultZip-v1.0.0.apk
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: VaultZip v1.0.0 (Low-End Battery Optimized APK)
+          body: |
+            Ready-to-install signed release APK for Android 5.0+ (API 21–35).
+            - Zero-extraction ZIP Central Directory browser, creator, and editor
+            - Hidden Media3 audio player (triple-tap or press & hold "VaultZip" title to unlock)
+            - Direct byte-range streaming from .zip without extraction
+            - Background playback via Foreground MediaSessionService
+          files: VaultZip-v1.0.0.apk

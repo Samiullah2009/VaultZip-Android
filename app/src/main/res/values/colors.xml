@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oled_bg">#0A0B0D</color>
+    <color name="surface_card">#13151A</color>
+    <color name="surface_elevated">#1C1F27</color>
+    <color name="hairline">#272A34</color>
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_muted">#9CA3AF</color>
+    <color name="amber_accent">#F59E0B</color>
+    <color name="amber_dark">#0A0B0D</color>
+</resources>
