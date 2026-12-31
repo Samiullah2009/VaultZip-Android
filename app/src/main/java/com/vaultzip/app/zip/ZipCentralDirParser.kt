@@ -16,7 +16,8 @@ data class ZipMetaEntry(
     val localHeaderOffset: Long,
     val dataOffset: Long,
     val isAudio: Boolean = checkIsAudio(name),
-    val tempFilePath: String? = null
+    val tempFilePath: String? = null,
+    val sourceCompressionMethod: Int = compressionMethod
 )
 
 private val AUDIO_EXTS = setOf("mp3", "wav", "ogg", "oga", "opus", "m4a", "aac", "flac", "webm")

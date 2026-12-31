@@ -65,7 +65,7 @@ object ZipEditor {
 
                     val ch = sourceChannel ?: continue
                     val sliceStream = ChannelRangeInputStream(ch, entry.dataOffset, entry.compressedSize)
-                    val inputStream: InputStream = if (entry.compressionMethod == 0) {
+                    val inputStream: InputStream = if (entry.sourceCompressionMethod == 0) {
                         sliceStream
                     } else {
                         InflaterInputStream(sliceStream, Inflater(true), 16384)
