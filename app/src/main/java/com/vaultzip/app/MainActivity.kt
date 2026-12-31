@@ -422,7 +422,20 @@ private fun VaultZipApp(initialZipUri: Uri?) {
             )
     }
 
-    DynamicMaterialTheme(seedColor = accentSeed, isDark = true) {
+    MaterialTheme(
+        colorScheme = darkColorScheme(
+            primary = accentSeed,
+            onPrimary = Color(0xFF0B0B0D),
+            secondary = accentSeed,
+            background = ObsidianBg,
+            onBackground = InkPrimary,
+            surface = ObsidianSurface,
+            onSurface = InkPrimary,
+            surfaceVariant = ObsidianElevated,
+            onSurfaceVariant = InkMuted,
+            outline = Hairline
+        )
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -939,8 +952,7 @@ private fun VaultZipApp(initialZipUri: Uri?) {
                             Icon(Icons.Rounded.FolderZip, contentDescription = null, tint = accentSeed, modifier = Modifier.size(34.dp))
                         }
                         Spacer(Modifier.height(20.dp))
-                        Text("Precision Archive
-Engineering.", color = InkPrimary, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("Precision Archive\nEngineering.", color = InkPrimary, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
                         Spacer(Modifier.height(10.dp))
                         Text(
                             "Zero-extraction Central Directory indexing, CRC-32 verification, duplicate detection, and smart STORE/DEFLATE packing.",
